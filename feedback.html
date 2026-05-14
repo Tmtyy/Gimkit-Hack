@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gimkit Hack — Feedback</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #0f0f1a;
+            --surface: #1a1a2e;
+            --surface-2: #16213e;
+            --accent: #e94560;
+            --accent-dim: #a83248;
+            --text: #e0e0f0;
+            --text-muted: #888aaa;
+            --border: #2a2a4a;
+            --success: #2ecc71;
+            --radius: 10px;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 520px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 1.5rem 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            font-size: 0.95rem;
+            font-family: inherit;
+            padding: 0.65rem 0.85rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+            appearance: none;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.15);
+        }
+
+        select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888aaa' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.85rem center;
+            padding-right: 2.5rem;
+            cursor: pointer;
+        }
+
+        select option {
+            background: var(--surface-2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .rating-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .rating-group input[type="radio"] {
+            display: none;
+        }
+
+        .rating-group label {
+            flex: 1;
+            text-align: center;
+            padding: 0.6rem 0;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--surface-2);
+            cursor: pointer;
+            font-size: 1.1rem;
+            text-transform: none;
+            letter-spacing: normal;
+            color: var(--text-muted);
+            transition: border-color 0.2s, background 0.2s, color 0.2s;
+            user-select: none;
+        }
+
+        .rating-group input[type="radio"]:checked + label {
+            border-color: var(--accent);
+            background: var(--accent-dim);
+            color: #fff;
+        }
+
+        .rating-group label:hover {
+            border-color: var(--accent);
+            color: var(--text);
+        }
+
+        .rating-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.35rem;
+            padding: 0 2px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            cursor: pointer;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checkbox-item span {
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 0.5rem;
+            padding: 0.8rem;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .submit-btn:hover {
+            background: #c73652;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .submit-btn:disabled {
+            background: var(--accent-dim);
+            cursor: not-allowed;
+        }
+
+        .success-msg {
+            display: none;
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .success-msg .check {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 0.75rem;
+        }
+
+        .success-msg h2 {
+            font-size: 1.25rem;
+            margin-bottom: 0.4rem;
+            color: var(--success);
+        }
+
+        .success-msg p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .error-text {
+            color: var(--accent);
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        footer {
+            margin-top: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <h1>Gimkit Hack Feedback</h1>
+            <p>Help improve the script — your input matters.</p>
+        </div>
+
+        <form id="feedbackForm" novalidate>
+            <div class="form-group">
+                <label for="name">Name (optional)</label>
+                <input type="text" id="name" name="name" placeholder="Anonymous">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email (optional)</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com">
+                <span class="error-text" id="emailError">Enter a valid email address.</span>
+            </div>
+
+            <div class="form-group">
+                <label for="version">Script version used</label>
+                <select id="version" name="version">
+                    <option value="">— Select —</option>
+                    <option value="v0.02">V0.02 (latest)</option>
+                    <option value="v0.01">V0.01</option>
+                    <option value="other">Other / Unsure</option>
+                </select>
+            </div>
+
+            <hr class="divider">
+
+            <div class="form-group">
+                <label>Overall rating</label>
+                <div class="rating-group">
+                    <input type="radio" name="rating" id="r1" value="1">
+                    <label for="r1">1</label>
+                    <input type="radio" name="rating" id="r2" value="2">
+                    <label for="r2">2</label>
+                    <input type="radio" name="rating" id="r3" value="3">
+                    <label for="r3">3</label>
+                    <input type="radio" name="radio" id="r4" value="4">
+                    <label for="r4">4</label>
+                    <input type="radio" name="rating" id="r5" value="5">
+                    <label for="r5">5</label>
+                </div>
+                <div class="rating-labels">
+                    <span>Not useful</span>
+                    <span>Excellent</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>What worked well?</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="worked" value="mc">
+                        <span>Multiple-choice highlighting</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="worked" value="text">
+                        <span>Text-input autofill</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="worked" value="noban">
+                        <span>Did not get kicked / banned</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="worked" value="easy">
+                        <span>Easy to install via bookmarklet</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="issue">Issue category</label>
+                <select id="issue" name="issue">
+                    <option value="">— None / no issues —</option>
+                    <option value="kicked">Got kicked from game</option>
+                    <option value="wrong">Showed wrong answer</option>
+                    <option value="no-highlight">Answer not highlighted</option>
+                    <option value="broken">Script didn't load</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Additional comments</label>
+                <textarea id="message" name="message" placeholder="Bugs, suggestions, or anything else..."></textarea>
+                <span class="error-text" id="msgError">Please enter a message.</span>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">Submit Feedback</button>
+        </form>
+
+        <div class="success-msg" id="successMsg">
+            <span class="check">&#10003;</span>
+            <h2>Thanks for the feedback!</h2>
+            <p>Your response has been recorded. It helps make the script better for everyone.</p>
+        </div>
+    </div>
+
+    <footer>Gimkit Hack by Drew Snow &mdash; feedback page</footer>
+
+    <script>
+        const form = document.getElementById('feedbackForm');
+        const successMsg = document.getElementById('successMsg');
+        const submitBtn = document.getElementById('submitBtn');
+        const emailInput = document.getElementById('email');
+        const emailError = document.getElementById('emailError');
+        const messageInput = document.getElementById('message');
+        const msgError = document.getElementById('msgError');
+
+        function validateEmail(val) {
+            if (!val) return true;
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+        }
+
+        emailInput.addEventListener('input', () => {
+            emailError.style.display = validateEmail(emailInput.value) ? 'none' : 'block';
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let valid = true;
+
+            if (!validateEmail(emailInput.value)) {
+                emailError.style.display = 'block';
+                valid = false;
+            }
+
+            if (!messageInput.value.trim() && !document.querySelector('input[name="rating"]:checked')) {
+                msgError.textContent = 'Please add a comment or select a rating before submitting.';
+                msgError.style.display = 'block';
+                valid = false;
+            } else {
+                msgError.style.display = 'none';
+            }
+
+            if (!valid) return;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting…';
+
+            setTimeout(() => {
+                form.style.display = 'none';
+                successMsg.style.display = 'block';
+            }, 600);
+        });
+    </script>
+</body>
+</html>
